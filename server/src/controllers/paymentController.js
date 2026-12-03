@@ -11,7 +11,13 @@ const getRazorpayInstance = () => {
 
 const isPlaceholderKey = () => {
   const key = process.env.RAZORPAY_KEY_ID || '';
-  return !key || key.includes('placeholder') || key === 'rzp_test_placeholder';
+  const secret = process.env.RAZORPAY_KEY_SECRET || '';
+  return (
+    !key ||
+    !secret ||
+    key.includes('placeholder') ||
+    secret.includes('placeholder')
+  );
 };
 
 // @desc    Create Razorpay Order for ₹99 Build With Me Guide
@@ -173,15 +179,15 @@ export const verifyPayment = async (req, res) => {
     } else {
       payment = await Payment.create({
         buyerName: buyerName || 'Athlete',
-        buyerEmail: cleanEmail || 'athlete@winterarc.com',
+        buyerEmail: cleanEmail || 'athlete@buildwithme.com',
         buyerPhone: buyerPhone || '',
         razorpayOrderId: razorpay_order_id,
         razorpayPaymentId: paymentId,
         razorpaySignature: razorpay_signature || 'verified',
-        amount: 4900,
+        amount: 9900,
         currency: 'INR',
         status: 'captured',
-        plan: 'WINTER_ARC_COMPLETE_GUIDE',
+        plan: 'BUILD_WITH_ME_GYM_SPLIT',
       });
     }
 
@@ -198,7 +204,7 @@ export const verifyPayment = async (req, res) => {
 
     return res.json({
       success: true,
-      message: 'Payment verified successfully! Winter Arc 7-Day Protocol & Resources are now unlocked.',
+      message: 'Payment verified successfully! My Weekly Gym Split & PDF guide are now unlocked.',
       hasPaid: true,
       buyerEmail: cleanEmail,
       paymentId,

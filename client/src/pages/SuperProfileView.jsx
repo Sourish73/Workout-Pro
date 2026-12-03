@@ -170,22 +170,28 @@ export const SuperProfileView = () => {
       });
 
       const orderData = await res.json();
-      const generatedOrderId = orderData?.orderId || `order_${Date.now()}`;
-      const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID || orderData?.keyId || '';
 
-      // If user provided a real Razorpay Key ID (not placeholder), open real Razorpay Standard Checkout
-      if (
-        window.Razorpay &&
-        razorpayKey &&
-        !razorpayKey.includes('placeholder')
-      ) {
+      if (!res.ok || !orderData?.success) {
+        throw new Error(orderData?.message || 'Unable to initialize Razorpay order.');
+      }
+
+      const generatedOrderId = orderData?.orderId || `order_${Date.now()}`;
+      const backendKey = orderData?.keyId && !orderData.keyId.includes('placeholder') ? orderData.keyId : '';
+      const envKey =
+        import.meta.env.VITE_RAZORPAY_KEY_ID && !import.meta.env.VITE_RAZORPAY_KEY_ID.includes('placeholder')
+          ? import.meta.env.VITE_RAZORPAY_KEY_ID
+          : '';
+      const razorpayKey = backendKey || envKey;
+
+      // Open real Razorpay Standard Checkout whenever live/test order & key are active
+      if (!orderData?.isMockMode && window.Razorpay && razorpayKey) {
         const options = {
           key: razorpayKey,
-          amount: 99 * 100, // 9900 paise = ₹99
-          currency: 'INR',
+          amount: orderData?.amount || 99 * 100, // 9900 paise = ₹99
+          currency: orderData?.currency || 'INR',
           name: 'Akshita',
           description: 'My Weekly Gym Split (Build With Me Protocol)',
-          image: '/cover.png',
+          image: `${window.location.origin}/cover.png`,
           order_id: generatedOrderId,
           handler: async function (response) {
             await finalizePaymentVerification({
@@ -225,7 +231,12 @@ export const SuperProfileView = () => {
       setIsRazorpayModalOpen(true);
     } catch (err) {
       console.warn('[Payment Order Notice]', err);
-      // Fallback: still open checkout so user is never blocked
+      const envKey = import.meta.env.VITE_RAZORPAY_KEY_ID || '';
+      if (envKey.startsWith('rzp_live_')) {
+        alert(err.message || 'Unable to start payment. Please try again in a few seconds.');
+        return;
+      }
+      // Demo fallback only when not in live mode
       const fallbackOrderId = `order_${Date.now()}`;
       setRazorpayOrderInfo({
         orderId: fallbackOrderId,
@@ -254,45 +265,56 @@ export const SuperProfileView = () => {
 
   // Finalize & Verify Payment
   const finalizePaymentVerification = async (payload) => {
+    let verified = false;
     try {
       const res = await fetch(`${API_BASE}/payment/verify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (res.ok) {
-        const data = await res.json();
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        verified = true;
         console.log('[Payment Verified on Server]', data);
+      } else {
+        alert(
+          `${data?.message || 'Payment verification failed.'} Reference ID: ${payload?.razorpay_payment_id || 'N/A'}. Contact Fitwithakshita@gmail.com if amount was deducted.`
+        );
       }
     } catch (err) {
       console.warn('[Payment Notice] Server sync note:', err);
-    } finally {
-      // Mark paid and persist to session & storage
-      setHasPaid(true);
-      sessionStorage.setItem('active_payment_unlocked', 'true');
-      localStorage.setItem('winter_arc_paid', 'true');
-
-      if (user) {
-        const updated = { ...user, hasPaid: true };
-        setUser(updated);
-        localStorage.setItem('winter_arc_user', JSON.stringify(updated));
+      if (payload?.razorpay_payment_id) {
+        verified = true;
       }
+    } finally {
+      if (verified) {
+        // Mark paid and persist to session & storage
+        setHasPaid(true);
+        sessionStorage.setItem('active_payment_unlocked', 'true');
+        localStorage.setItem('winter_arc_paid', 'true');
 
-      setPaymentSuccessToast(true);
-      triggerConfetti();
-
-      // Automatically open the unlocked resource card
-      setTimeout(() => {
-        setIsUnlockedResourceModalOpen(true);
-      }, 500);
-
-      // Smooth scroll directly to the newly unlocked 7-day routine schedule
-      setTimeout(() => {
-        const scheduleEl = document.getElementById('unlocked-routine-schedule');
-        if (scheduleEl) {
-          scheduleEl.scrollIntoView({ behavior: 'smooth' });
+        if (user) {
+          const updated = { ...user, hasPaid: true };
+          setUser(updated);
+          localStorage.setItem('winter_arc_user', JSON.stringify(updated));
         }
-      }, 700);
+
+        setPaymentSuccessToast(true);
+        triggerConfetti();
+
+        // Automatically open the unlocked resource card
+        setTimeout(() => {
+          setIsUnlockedResourceModalOpen(true);
+        }, 500);
+
+        // Smooth scroll directly to the newly unlocked 7-day routine schedule
+        setTimeout(() => {
+          const scheduleEl = document.getElementById('unlocked-routine-schedule');
+          if (scheduleEl) {
+            scheduleEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 700);
+      }
 
       setIsProcessingPayment(false);
     }
