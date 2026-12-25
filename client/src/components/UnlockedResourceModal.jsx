@@ -100,7 +100,7 @@ export const UnlockedResourceModal = ({ isOpen, onClose }) => {
               <div className="grid gap-2.5 text-xs font-bold text-stone-800">
                 <div className="flex items-center space-x-2.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
-                  <span>6 structured training days</span>
+                  <span>5 structured training days</span>
                 </div>
                 <div className="flex items-center space-x-2.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />

@@ -519,7 +519,7 @@ export const DesktopBentoFrame = ({
               <div className="space-y-2 text-xs font-semibold text-zinc-200">
                 <div className="flex items-center space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0" />
-                  <span>6 structured training days (Mon–Sat)</span>
+                  <span>5 structured training days</span>
                 </div>
                 <div className="flex items-center space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0" />

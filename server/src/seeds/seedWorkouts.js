@@ -629,7 +629,7 @@ const workoutsData = [
       {
         id: 'sun-chk-1',
         title: 'Weekly Volume & PR Audit',
-        target: 'Review 6-Day Log',
+        target: 'Review 5-Day Log',
         description: 'Examine sets completed, total tonnage lifted, and plan progressive overload increments for next week.',
         icon: 'bar-chart',
       },

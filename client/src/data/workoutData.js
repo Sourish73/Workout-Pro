@@ -388,7 +388,7 @@ export const WORKOUT_SPLIT_DATA = [
         id: 'sun-1',
         name: 'Weekly Volume & PR Audit',
         sets: 1,
-        reps: 'Review 6-Day Log',
+        reps: 'Review 5-Day Log',
         defaultWeight: 0,
         cue: 'Examine completed sets, weights logged, and progressive overloads.',
       },

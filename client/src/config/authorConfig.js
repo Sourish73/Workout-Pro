@@ -16,7 +16,7 @@ export const authorConfig = {
   
   // Program Details
   programName: "My Weekly Gym Split",
-  programSubtitle: "Build With Me — My personal weekly workout split: 6 structured training days to build muscle & get stronger",
+  programSubtitle: "Build With Me — My personal weekly workout split: 5 structured training days to build muscle & get stronger",
   
   resourceSpecs: {
     numberOfResources: 1,
@@ -40,14 +40,14 @@ export const authorConfig = {
 
   // Highlight Stats for Animated Counters
   stats: {
-    trainingDays: 6,
+    trainingDays: 5,
     activeAthletes: "5,400+",
     fileFormat: "Official PDF Document",
   },
 
   // Focus Specialties & Tags (Exact from user prompt)
   specialties: [
-    "6 Structured Training Days",
+    "5 Structured Training Days",
     "Glute & Hamstring Focused",
     "Quad-Focused Workouts",
     "Back, Arms & Forearms",

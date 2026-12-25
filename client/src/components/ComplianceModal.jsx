@@ -67,7 +67,7 @@ export const ComplianceModal = ({ isOpen, onClose, topic = 'terms' }) => {
             </div>
           </div>
           <p className="text-zinc-400">
-            Includes all 6 training days (Glutes, Quads, Back, Arms, Legs & Shoulders), active recovery checklist, interactive set tracking, and downloadable colorful PDF guide. Zero recurring monthly surprise charges.
+            Includes all 5 training days (Glutes, Quads, Back, Arms, Legs & Shoulders), active recovery checklist, interactive set tracking, and downloadable colorful PDF guide. Zero recurring monthly surprise charges.
           </p>
         </div>
       ),

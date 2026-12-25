@@ -123,7 +123,7 @@ const SCHEDULE_DAYS = [
     duration: 'Prep & Review',
     warmup: [],
     exercises: [
-      { name: 'Weekly Volume & PR Audit', sets: 'Audit', reps: 'Review 6-Day Log', note: 'Examine sets completed and progressive increments.' },
+      { name: 'Weekly Volume & PR Audit', sets: 'Audit', reps: 'Review 5-Day Log', note: 'Examine sets completed and progressive increments.' },
       { name: 'High-Protein Meal Prep', sets: 'Nutrition Target', reps: '3 Days Ahead', note: 'Batch-cook lean proteins and complex carbohydrates.' },
       { name: 'Readiness & Soreness Check-In', sets: 'Self-Score', reps: 'Score 1–10', note: 'Evaluate joint health before starting Monday.' },
     ],

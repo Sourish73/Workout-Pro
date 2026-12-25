@@ -509,7 +509,7 @@ export const SuperProfileView = () => {
                   What's inside:
                 </span>
                 <ul className="text-sm text-zinc-600 space-y-1.5 pl-1">
-                  <li>- 6 structured training days</li>
+                  <li>- 5 structured training days</li>
                   <li>- Rest & recovery days</li>
                   <li>- Exercises, sets, reps & intensity guidance</li>
                 </ul>

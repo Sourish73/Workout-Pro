@@ -53,7 +53,7 @@ export const LockedResourceModal = ({
               My Weekly Gym Split
             </h3>
             <p className="text-xs text-stone-500 font-semibold mt-0.5">
-              Build With Me • 6 Structured Days • Official PDF Guide
+              Build With Me • 5 Structured Days • Official PDF Guide
             </p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export const LockedResourceModal = ({
           <div className="space-y-1.5 font-bold">
             <div className="flex items-center space-x-2">
               <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
-              <span>6 structured training days</span>
+              <span>5 structured training days</span>
             </div>
             <div className="flex items-center space-x-2">
               <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
